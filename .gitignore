@@ -1,0 +1,25 @@
+# Private local settings and exports
+.env*
+*.pem
+*.key
+*.p12
+*.json
+*.log
+*.html
+!index.html
+private/
+captures/
+recordings/
+calibration/
+*.mov
+*.mp4
+*.webm
+*.jpg
+*.jpeg
+*.png
+!assets/train.png
+*.wav
+*.m4a
+*.mp3
+.DS_Store
+node_modules/

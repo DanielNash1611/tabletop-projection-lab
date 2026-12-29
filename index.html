@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self' blob:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Railbeam · Tabletop Projection Lab</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<h1><svg width="63" height="34" viewBox="0 0 48 34" stroke="currentColor" stroke-width="4" stroke-linecap="round" fill="none" aria-hidden="true"><path d="M13 2 3 32M35 2l10 30M9 6h30M6 16h36M3 27h42"/></svg><span><small>Tabletop Projection Lab</small>Railbeam</span></h1>
+<nav><button id="load">Load</button><input id="file" type="file" accept=".json" hidden><button id="save">Save</button></nav>
+</header>
+<main>
+<section>
+<div id="screen">
+<canvas width="1920" height="1080" aria-label="Train preview and board alignment surface"></canvas>
+<div id="hint" role="status"></div>
+</div>
+<footer><span id="summary">Demo route</span>
+<div id="manage" hidden><select id="routes" aria-label="Selected route"></select><button id="edit">Edit</button><button id="remove">Remove</button><button id="restore" hidden>Undo removal</button></div>
+<span>Esc exits fullscreen</span></footer>
+</section>
+<aside>
+<h2>Train controls</h2>
+<div id="colors" aria-label="Train color"></div>
+<label class="row" for="speed">Speed <output id="speedText">1.00×</output></label>
+<input type="range" id="speed" min="0.1" max="1.9" step="0.05" value="1">
+<label class="row" for="size">Size <output id="sizeText">1.00×</output></label>
+<input type="range" id="size" min="0.2" max="1.8" step="0.05" value="1">
+<div class="row" id="playback">
+<button id="pause">Pause</button>
+<select id="style" aria-label="Train view" title="Train view (V)">
+<option value="steam">Steam profile</option>
+<option value="overhead">Overhead</option>
+</select>
+</div>
+<hr>
+<div class="setup">
+<h2>Board setup</h2>
+<button id="align" class="primary">Align corners</button>
+<button id="trace">Trace on board</button>
+<button id="follow">Follow pieces</button>
+<div class="project"><button id="show">Project trains</button><button id="crashDemo" title="Five example trains, no camera required">Crash demo</button></div>
+<p id="help">Place the four markers on the board corners, then trace a printed route in fullscreen.</p>
+<div id="quick"><button id="grid">Photo grid</button><button id="webcam">Webcam check</button></div>
+<p id="message" role="status"></p>
+</div>
+</aside>
+</main>
+<dialog id="cameraDialog" aria-label="Webcam check">
+<div class="row"><h2 id="cameraTitle">Webcam check</h2><select id="devices" aria-label="Camera" hidden></select></div>
+<video id="cameraPreview" muted autoplay playsinline></video>
+<p id="cameraNote" role="status"></p>
+<p id="privacy">The camera turns off after the alignment check. Frames stay in memory on this device.</p>
+<nav><button id="pickCorners" hidden>Pick camera corners</button><button id="cancelCamera">Cancel</button><button class="primary" id="capture" disabled>Check alignment</button></nav>
+</dialog>
+<script src="island.js"></script>
+<script src="sound.js"></script>
+<script src="railbeam.js"></script>
+</body>
+</html>
